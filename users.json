@@ -1,0 +1,19 @@
+[
+  {
+    "id": "34e982eb-cf97-417d-86c9-3d70a2b39f1b",
+    "name": "NetHelp Administrator",
+    "email": "admin@example.com",
+    "phone": "",
+    "role": "Admin",
+    "status": "Active",
+    "passwordHash": "$2b$12$Zp/Jf.eChXPy3PCX8qLTieadsvmcC4kBcq1B/t3H1q50oW05f63Q2",
+    "notifications": {
+      "emailNewReport": true,
+      "emailStatusChange": true,
+      "weeklySummary": false,
+      "systemAnnouncements": true,
+      "inAppNotifications": true
+    },
+    "createdAt": "2026-12-03T23:28:59.643Z"
+  }
+]
