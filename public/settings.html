@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetHelp Admin Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f4f4f4;
+        }
+        h1 {
+            margin-bottom: 30px;
+            color: #222;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        .message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+        }
+        .success {
+            background: #dcfce7;
+            color: #166534;
+            display: block;
+        }
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Admin Settings</h1>
+
+    <div class="section">
+        <h2>Edit Profile</h2>
+        <div class="input-group">
+            <label>First Name</label>
+            <input type="text" id="firstName">
+        </div>
+        <div class="input-group">
+            <label>Last Name</label>
+            <input type="text" id="lastName">
+        </div>
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="adminEmail">
+        </div>
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="text" id="phone">
+        </div>
+        <button onclick="saveProfile()">Save Profile</button>
+        <div id="profileMsg" class="message"></div>
+    </div>
+
+    <div class="section">
+        <h2>Change Password</h2>
+        <div class="input-group">
+            <label>Current Password</label>
+            <input type="password" id="currentPass">
+        </div>
+        <div class="input-group">
+            <label>New Password</label>
+            <input type="password" id="newPass">
+        </div>
+        <div class="input-group">
+            <label>Confirm New Password</label>
+            <input type="password" id="confirmNewPass">
+        </div>
+        <button onclick="changePassword()">Update Password</button>
+        <div id="passMsg" class="message"></div>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:3001/api/admin";
+
+        async function saveProfile() {
+            const payload = {
+                firstName: document.getElementById("firstName").value,
+                lastName: document.getElementById("lastName").value,
+                email: document.getElementById("adminEmail").value,
+                phone: document.getElementById("phone").value
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/profile`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await res.json();
+                showMessage("profileMsg", result.message, result.success);
+            } catch (err) {
+                showMessage("profileMsg", "Cannot connect to server! Make sure node server.js is running", false);
+            }
+        }
+
+        async function changePassword() {
+            const currentPass = document.getElementById("currentPass").value;
+            const newPass = document.getElementById("newPass").value;
+            const confirmNewPass = document.getElementById("confirmNewPass").value;
+
+            if (newPass !== confirmNewPass) {
+                showMessage("passMsg", "New password does not match!", false);
+                return;
+            }
+
+            const payload = {
+                currentPass: currentPass,
+                newPass: newPass
+            };
+
+            try {
+                const res = await fetch(`${API_URL}/password`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await res.json();
+                showMessage("passMsg", result.message, result.success);
+            } catch (err) {
+                showMessage("passMsg", "Cannot connect to server! Make sure node server.js is running", false);
+            }
+        }
+
+        function showMessage(elementId, text, isSuccess) {
+            const el = document.getElementById(elementId);
+            el.textContent = text;
+            el.style.display = "block";
+            el.className = "message " + (isSuccess ? "success" : "error");
+        }
+    </script>
+</body>
+</html>

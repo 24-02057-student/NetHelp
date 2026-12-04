@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetHelp | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        maroon: '#8C1C28',
+                        'maroon-light': '#A82433',
+                        cream: '#FFF5F5',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream min-h-screen">
+    <header class="bg-maroon text-white py-4 px-6 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="https://via.placeholder.com/50/FFFFFF/8C1C28?text=BSU" alt="BSU Logo" class="h-12 w-12 rounded-full">
+                <div>
+                    <h1 class="text-2xl font-bold">NetHelp</h1>
+                    <p class="text-xs opacity-80">Batangas State University — Alangilan Campus</p>
+                </div>
+            </div>
+            <nav class="space-x-6 text-sm">
+                <a href="index.html" class="hover:underline font-semibold">Home</a>
+                <a href="report.html" class="hover:underline">Submit Report</a>
+                <a href="dashboard.html" class="hover:underline">Admin Panel</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-20 text-center">
+        <h1 class="text-5xl font-bold text-maroon mb-6">Welcome to NetHelp</h1>
+        <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">Network Problem Reporting & Tracking System — Quickly report internet and network issues on campus.</p>
+        <div class="space-x-4">
+            <a href="report.html" class="inline-block bg-maroon text-white px-8 py-3 rounded-lg font-semibold hover:bg-maroon-light transition">
+                <i class="fa fa-paper-plane mr-2"></i> Submit a Report
+            </a>
+            <a href="dashboard.html" class="inline-block bg-white text-maroon border-2 border-maroon px-8 py-3 rounded-lg font-semibold hover:bg-maroon hover:text-white transition">
+                <i class="fa fa-user-shield mr-2"></i> Admin Dashboard
+            </a>
+        </div>
+    </main>
+</body>
+</html>
